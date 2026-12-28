@@ -3,7 +3,7 @@
 @media print{@page{size:landscape;margin:12mm}body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{display:flex;padding:10px 0;background:#082653}.heading{display:block;margin:12px 0}.heading .toolbar,.filters,.footnote,.actions,.overlay{display:none!important}main{max-width:none;padding:0}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.card{padding:8px;break-inside:avoid}.card strong{font-size:16px}.card .label{font-size:10px}.panel{border:0;box-shadow:none;padding:6px 0;margin:8px 0;break-inside:auto}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tablewrap{overflow:visible}table{min-width:0;table-layout:fixed}th,td{font-size:9px;padding:4px;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}h1{font-size:20px}h2{font-size:15px}}
 .department-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid #cbd5e2}.department-tabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:#445879;padding:12px 20px;font-weight:700}.department-tabs button.active{border-bottom-color:#d91f2b;color:#092a5a;background:#fff}.department-tabs button:focus-visible{outline:2px solid #225db1}@media print{.department-tabs{display:none}}
 .comparison-filters{align-items:end}.comparison-filters label{flex:1;min-width:145px;font-size:14px;font-weight:700}.comparison-filters select{display:block;margin-top:6px}.comparison-table{min-width:600px}.comparison-table caption{text-align:left;padding:0 0 10px;color:#607089;font-size:14px}.comparison-table th[scope="row"]{background:transparent;text-transform:none;letter-spacing:0;font-size:14px}.comparison-table .money{font-variant-numeric:tabular-nums}.comparison-table tr.current-year{background:#edf4ff}.comparison-table td small{display:block;color:#607089;font-weight:400;margin-top:3px}
-.pm-table{min-width:350px}.pm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pm-toolbar h2{margin:0}.pm-toolbar select{width:auto;max-width:100%}.pm-new{margin-top:8px}@media print{.pm-toolbar select,.pm-toolbar label{display:none}.pm-table{min-width:0}}</style></head><body><header class="top"><div class="brand"><img src="bfs-logo.png" alt="Builders FirstSource"><small>Raleigh Install Services</small></div><div class="muted" style="color:#d6e1f0">BACK CHARGES</div></header><main><nav class="department-tabs" aria-label="Back charge views"><button type="button" data-department="Framing" class="active" aria-current="page">Framing</button><button type="button" data-department="W/D">W/D</button><button type="button" data-department="Trim">Trim</button><button type="button" id="breakdownTab">Breakdown</button></nav><div id="recordsPage"><div class="heading"><div><h1 id="pageTitle">Framing back charges</h1><div class="muted">Record a charge once. Totals update automatically.</div></div><div class="toolbar"><button class="btn" id="savePdf">Save as PDF</button><button class="btn" id="exportCsv">Export CSV</button><button class="btn" id="backup">Back up data</button><button class="btn" id="restore">Restore backup</button><input type="file" id="restoreFile" accept="application/json" hidden><button class="btn primary" id="new">+ New back charge</button></div></div><div class="cards"><div class="card total"><div class="label">Total amount</div><strong id="total">$0.00</strong></div><div class="card accepted"><div class="label">Accepted</div><strong id="accepted">$0.00</strong><span class="muted" id="acceptedPct">0% of total</span></div><div class="card declined"><div class="label">Declined</div><strong id="declined">$0.00</strong></div><div class="card framer"><div class="label">Sent to framer</div><strong id="framer">$0.00</strong></div><div class="card install"><div class="label">Install account</div><strong id="install">$0.00</strong></div></div><section class="panel"><div class="filters"><input id="search" placeholder="Search builder, job, ID, description, framer, PM…" aria-label="Search back charges"><select id="year" aria-label="Year"><option value="all">All years</option></select><select id="quarter" aria-label="Quarter"><option value="all">All quarters</option><option value="1">Q1 · Jan–Mar</option><option value="2">Q2 · Apr–Jun</option><option value="3">Q3 · Jul–Sep</option><option value="4">Q4 · Oct–Dec</option></select><select id="status" aria-label="Approval"><option value="all">All approvals</option><option value="Accepted">Accepted</option><option value="Declined">Declined</option><option value="Pending">Pending</option></select><select id="destination" aria-label="Sent to"><option value="all">All destinations</option><option value="Framer">Framer</option><option value="Install account">Install account</option><option value="Not sent">Not sent</option></select></div><div class="tablewrap"><table><thead><tr><th>Received</th><th>Builder / Sales</th><th>Job / ID</th><th>Description</th><th>Framer</th><th>Project Manager</th><th class="money">Amount</th><th>Approval</th><th>Sent to</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="count" class="footnote"></div></section><div class="split"><section class="panel"><h2>By builder</h2><div id="builders"></div></section><section class="panel"><h2 id="subcontractorHeading">By framer</h2><div id="framers"></div></section></div><section class="panel"><div class="pm-toolbar"><h2>By project manager</h2><div><label for="pmSort" class="muted">Sort by </label><select id="pmSort"><option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option><option value="count-desc">Charges: high to low</option><option value="count-asc">Charges: low to high</option><option value="name">Name: A–Z</option></select></div></div><div class="tablewrap"><table class="pm-table"><thead><tr><th>Project Manager</th><th class="money">Charges</th><th class="money">Total amount</th></tr></thead><tbody id="projectManagers"></tbody></table></div></section><p class="footnote"><strong id="storageStatus">Checking browser storage…</strong><br>Entries and attachments are stored in this browser. Use “Back up data” regularly, especially before changing devices or clearing browser data.</p></div>
+.pm-table{min-width:350px}.pm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pm-toolbar h2{margin:0}.pm-toolbar select{width:auto;max-width:100%}.pm-new{margin-top:8px}@media print{.pm-toolbar select,.pm-toolbar label{display:none}.pm-table{min-width:0}}</style></head><body><header class="top"><div class="brand"><img src="bfs-logo.png" alt="Builders FirstSource"><small>Raleigh Install Services</small></div><div class="muted" style="color:#d6e1f0">BACK CHARGES</div></header><main><nav class="department-tabs" aria-label="Back charge views"><button type="button" data-department="Framing" class="active" aria-current="page">Framing</button><button type="button" data-department="W/D">W/D</button><button type="button" data-department="Trim">Trim</button><button type="button" id="breakdownTab">Breakdown</button></nav><div id="recordsPage"><div class="heading"><div><h1 id="pageTitle">Framing back charges</h1><div class="muted">Record a charge once. Totals update automatically.</div></div><div class="toolbar"><button class="btn" id="savePdf">Save as PDF</button><button class="btn" id="exportCsv">Export CSV</button><button class="btn" id="backup">Back up data</button><button class="btn" id="restore">Restore backup</button><input type="file" id="restoreFile" accept="application/json" hidden><button class="btn primary" id="new">+ New back charge</button></div></div><div class="cards"><div class="card total"><div class="label">Total amount</div><strong id="total">$0.00</strong></div><div class="card accepted"><div class="label">Accepted</div><strong id="accepted">$0.00</strong><span class="muted" id="acceptedPct">0% of total</span></div><div class="card declined"><div class="label">Declined</div><strong id="declined">$0.00</strong></div><div class="card framer"><div class="label">Sent to framer</div><strong id="framer">$0.00</strong></div><div class="card install"><div class="label">Install account</div><strong id="install">$0.00</strong></div></div><section class="panel"><div class="filters"><input id="search" placeholder="Search builder, job, ID, description, framer, PM…" aria-label="Search back charges"><select id="year" aria-label="Year"><option value="all">All years</option></select><select id="quarter" aria-label="Quarter"><option value="all">All quarters</option><option value="1">Q1 · Jan–Mar</option><option value="2">Q2 · Apr–Jun</option><option value="3">Q3 · Jul–Sep</option><option value="4">Q4 · Oct–Dec</option></select><select id="status" aria-label="Approval"><option value="all">All approvals</option><option value="Accepted">Accepted</option><option value="Declined">Declined</option><option value="Pending">Pending</option></select><select id="destination" aria-label="Sent to"><option value="all">All destinations</option><option value="Framer">Framer</option><option value="Install account">Install account</option><option value="Not sent">Not sent</option></select></div><div class="tablewrap"><table><thead><tr><th>Received</th><th>Builder / Sales</th><th>Job / ID</th><th>Description</th><th>Framer</th><th>Project Manager</th><th class="money">Amount</th><th>Approval</th><th>Sent to</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="count" class="footnote"></div></section><div class="split"><section class="panel"><h2>By builder</h2><div id="builders"></div></section><section class="panel"><h2 id="subcontractorHeading">By framer</h2><div id="framers"></div></section></div><section class="panel"><div class="pm-toolbar"><h2>By project manager</h2><button type="button" id="applyPM">Apply Framing assignments</button><div><label for="pmSort" class="muted">Sort by </label><select id="pmSort"><option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option><option value="count-desc">Charges: high to low</option><option value="count-asc">Charges: low to high</option><option value="name">Name: A–Z</option></select></div></div><div class="tablewrap"><table class="pm-table"><thead><tr><th>Project Manager</th><th class="money">Charges</th><th class="money">Total amount</th></tr></thead><tbody id="projectManagers"></tbody></table></div></section><p class="footnote"><strong id="storageStatus">Checking browser storage…</strong><br>Entries and attachments are stored in this browser. Use “Back up data” regularly, especially before changing devices or clearing browser data.</p></div>
 <section id="comparisonPage" class="hidden" aria-labelledby="comparisonTitle">
   <div class="heading"><div><h1 id="comparisonTitle">Framing back charge breakdown</h1><p class="muted" id="comparisonPeriod" aria-live="polite"></p></div></div>
   <div class="panel">
@@ -63,7 +63,7 @@ function pmGroups(rows){
   return [...groups.values()];
 }
 function sortGroups(groups,sort){return groups.sort((a,b)=>{const tie=a.name.localeCompare(b.name);switch(sort){case 'amount-asc':return a.cents-b.cents||tie;case 'count-desc':return b.count-a.count||tie;case 'count-asc':return a.count-b.count||tie;case 'name':return tie;default:return b.cents-a.cents||tie}})}
-function renderPM(rows){$('projectManagers').innerHTML=sortGroups(pmGroups(rows),$('pmSort').value).map(g=>`<tr><td>${esc(g.name)}</td><td class="money">${g.count}</td><td class="money">${money(g.cents/100)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No back charges in this view.</td></tr>'}
+function renderPM(rows){$('applyPM').hidden=activeDepartment!=='Framing';$('projectManagers').innerHTML=sortGroups(pmGroups(rows),$('pmSort').value).map(g=>`<tr><td>${esc(g.name)}</td><td class="money">${g.count}</td><td class="money">${money(g.cents/100)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No back charges in this view.</td></tr>'}
 function openDb(){return new Promise((resolve,reject)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE,{keyPath:'id'});q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}function request(method,value){if(method==='put')value=normalizeCompany(value);return new Promise((resolve,reject)=>{let t=db.transaction(STORE,method==='getAll'||method==='getAllKeys'?'readonly':'readwrite'),q=t.objectStore(STORE)[method](...(method==='getAll'||method==='getAllKeys'?[]:[value])),result;t.oncomplete=()=>resolve(result);t.onerror=()=>reject(t.error||q.error);t.onabort=()=>reject(t.error||Error('Storage transaction aborted'));q.onsuccess=()=>{result=q.result}})}
 const todayParts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric'}).formatToParts(new Date()),currentYear=todayParts.find(p=>p.type==='year').value,currentQuarter=String(Math.ceil(Number(todayParts.find(p=>p.type==='month').value)/3));let initialPeriod=true;
 const BACKUP_KEY='bfs-framing-backcharges-autosave-v1';
@@ -231,9 +231,14 @@ document.querySelectorAll('[data-department]').forEach(b=>b.onclick=()=>{showCom
   }finally{
     button.disabled=false;
   }
-};$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async event=>{let file=event.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(data.format!=='bfs-backcharges-v1'||!Array.isArray(data.entries))throw Error('Invalid backup');if(!confirm(`Restore ${data.entries.length} entries across departments? Older backups without a department will be filed under Framing. Matching IDs will be updated; other entries remain.`))return;for(let e of data.entries){let files=await Promise.all((e.files||[]).map(async f=>({name:f.name,type:f.type,blob:await(await fetch(f.data)).blob()})));await request('put',{...e,department:departmentOf(e),files})}await refresh();alert('Backup restored.')}catch(err){alert('Could not restore that backup file.')}event.target.value=''};async function reviewFramingPMs(){
+};$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async event=>{let file=event.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(data.format!=='bfs-backcharges-v1'||!Array.isArray(data.entries))throw Error('Invalid backup');if(!confirm(`Restore ${data.entries.length} entries across departments? Older backups without a department will be filed under Framing. Matching IDs will be updated; other entries remain.`))return;for(let e of data.entries){let files=await Promise.all((e.files||[]).map(async f=>({name:f.name,type:f.type,blob:await(await fetch(f.data)).blob()})));await request('put',{...e,department:departmentOf(e),files})}await refresh();alert('Backup restored.')}catch(err){alert('Could not restore that backup file.')}event.target.value=''};$('applyPM').onclick=async()=>{
+  const raw=localStorage.getItem(DB+'-framingRules')||prompt('Paste the Framing assignment link here. Open it first in this browser to save the assignments.');
+  if(!raw)return;
+  location.hash='framing='+raw.split('framing=').pop();
+};
+async function reviewFramingPMs(){
   if(!location.hash.startsWith('#framing='))return;
-  const raw=location.hash.slice(9);
+  const raw=decodeURIComponent(location.hash.slice(9));
   history.replaceState(null,'',location.pathname+location.search);
   const key=s=>String(s??'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   const rules=[];
@@ -243,16 +248,37 @@ document.querySelectorAll('[data-department]').forEach(b=>b.onclick=()=>{showCom
     rules.push({job:key(job),name:name.replaceAll('+',' ')});
   }
   function match(e){
-    if(departmentOf(e)!=='Framing'||cleanPM(e.projectManager))return;
+    if(departmentOf(e)!=='Framing')return;
     const includes=(v,j)=>(' '+key(v)+' ').includes(' '+j+' ');
     return rules.find(r=>r.job==='epcon'&&(includes(e.builder,r.job)||includes(e.job,r.job)))||
-      rules.find(r=>includes(e.job,r.job)||key(e.builder)===r.job);
+      rules.find(r=>includes(e.job,r.job)||includes(e.builder,r.job)||includes(e.jobId,r.job)||includes(e.job,r.job.replace(/ /g,''))||includes(e.job,r.job.replace(/ road$/,' rd')));
   }
-  const changes=entries.map(e=>[e,match(e)]).filter(([,r])=>r);
+  const blank=e=>['','unassigned'].includes(pmKey(e.projectManager));
+  const framing=entries.filter(e=>departmentOf(e)==='Framing');
+  const changes=framing.map(e=>[e,match(e)]).filter(([e,r])=>r&&blank(e));
+  const changed=new Set();
+  function report(){
+    const lines=['Framing assignments · All years'];
+    if(!framing.length)lines.push('No Framing charges in this browser. Open the link in the browser profile where you see your charges.');
+    const groups=new Map();
+    for(const e of framing){
+      const period=e.received.slice(0,4)+' Q'+comparisonQuarter(e);
+      if(!groups.has(period))groups.set(period,[0,0,0,0]);
+      const rule=match(e);
+      if(changed.has(e.id))groups.get(period)[0]++;
+      else if(rule)groups.get(period)[pmKey(e.projectManager)===pmKey(rule.name)?1:2]++;
+      else groups.get(period)[3]++;
+    }
+    for(const [q,[a,b,c,d]] of [...groups].sort())lines.push(q+' · '+a+' updated, '+b+' already correct, '+c+' other managers kept, '+d+' unmatched');
+    let box=$('pmReport');
+    if(!box){box=document.createElement('section');box.id='pmReport';box.className='panel';box.style.whiteSpace='pre-line';$('applyPM').closest('section').before(box)}
+    box.textContent=lines.join('\n');
+    box.scrollIntoView({block:'center'});
+  }
   const summary=rules.map(r=>r.job+' → '+r.name+' ('+changes.filter(([,m])=>m===r).length+')').join('\n');
-  if(!changes.length)return alert('No matching unassigned Framing records in this browser.\n'+summary);
+  if(!changes.length)return report();
   if(!confirm('Assign managers to '+changes.length+' unassigned Framing records?\n'+summary+'\n\n'+changes.slice(0,20).map(([e,r])=>e.job+' → '+r.name).join('\n')+(changes.length>20?'\n…':'')))return;
-  let count=0;
+  try{localStorage.setItem(DB+'-framingRules',raw)}catch{}
   await new Promise((resolve,reject)=>{
     const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);
     tx.oncomplete=resolve;
@@ -261,15 +287,15 @@ document.querySelectorAll('[data-department]').forEach(b=>b.onclick=()=>{showCom
       const read=store.get(e.id);
       read.onsuccess=()=>{
         const current=read.result;
-        if(current&&match(current)===r&&current.job===e.job&&current.builder===e.builder){
+        if(current&&blank(current)&&match(current)===r&&current.job===e.job&&current.builder===e.builder){
           store.put({...current,projectManager:r.name,updated:new Date().toISOString()});
-          count++;
+          changed.add(e.id);
         }
       };
     }
   });
   await refresh();
-  alert('Updated '+count+' Framing records.');
+  report();
 }
 openDb().then(async x=>{db=x;await recoverLocalCopy();await refresh();window.addEventListener('hashchange',async()=>{if(location.hash.startsWith('#framing=')){await refresh();await reviewFramingPMs()}});await reviewFramingPMs()}).catch(()=>alert('Browser storage is unavailable. Enable site storage to save back charges.'));
 </script></body></html>
