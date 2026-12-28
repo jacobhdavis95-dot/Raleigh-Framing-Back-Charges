@@ -231,5 +231,45 @@ document.querySelectorAll('[data-department]').forEach(b=>b.onclick=()=>{showCom
   }finally{
     button.disabled=false;
   }
-};$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async event=>{let file=event.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(data.format!=='bfs-backcharges-v1'||!Array.isArray(data.entries))throw Error('Invalid backup');if(!confirm(`Restore ${data.entries.length} entries across departments? Older backups without a department will be filed under Framing. Matching IDs will be updated; other entries remain.`))return;for(let e of data.entries){let files=await Promise.all((e.files||[]).map(async f=>({name:f.name,type:f.type,blob:await(await fetch(f.data)).blob()})));await request('put',{...e,department:departmentOf(e),files})}await refresh();alert('Backup restored.')}catch(err){alert('Could not restore that backup file.')}event.target.value=''};openDb().then(async x=>{db=x;await recoverLocalCopy();await refresh()}).catch(()=>alert('Browser storage is unavailable. Enable site storage to save back charges.'));
+};$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async event=>{let file=event.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(data.format!=='bfs-backcharges-v1'||!Array.isArray(data.entries))throw Error('Invalid backup');if(!confirm(`Restore ${data.entries.length} entries across departments? Older backups without a department will be filed under Framing. Matching IDs will be updated; other entries remain.`))return;for(let e of data.entries){let files=await Promise.all((e.files||[]).map(async f=>({name:f.name,type:f.type,blob:await(await fetch(f.data)).blob()})));await request('put',{...e,department:departmentOf(e),files})}await refresh();alert('Backup restored.')}catch(err){alert('Could not restore that backup file.')}event.target.value=''};async function reviewFramingPMs(){
+  if(!location.hash.startsWith('#framing='))return;
+  const raw=location.hash.slice(9);
+  history.replaceState(null,'',location.pathname+location.search);
+  const key=s=>String(s??'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const rules=[];
+  for(const pair of raw.split('~')){
+    const [job,name,...extra]=pair.split('=');
+    if(extra.length||!job||!name||![job,name].every(v=>/^[a-zA-Z+ -]{1,65}$/.test(v)&&key(v)))return alert('Invalid assignment link.');
+    rules.push({job:key(job),name:name.replaceAll('+',' ')});
+  }
+  function match(e){
+    if(departmentOf(e)!=='Framing'||cleanPM(e.projectManager))return;
+    const includes=(v,j)=>(' '+key(v)+' ').includes(' '+j+' ');
+    return rules.find(r=>r.job==='epcon'&&(includes(e.builder,r.job)||includes(e.job,r.job)))||
+      rules.find(r=>includes(e.job,r.job)||key(e.builder)===r.job);
+  }
+  const changes=entries.map(e=>[e,match(e)]).filter(([,r])=>r);
+  const summary=rules.map(r=>r.job+' → '+r.name+' ('+changes.filter(([,m])=>m===r).length+')').join('\n');
+  if(!changes.length)return alert('No matching unassigned Framing records in this browser.\n'+summary);
+  if(!confirm('Assign managers to '+changes.length+' unassigned Framing records?\n'+summary+'\n\n'+changes.slice(0,20).map(([e,r])=>e.job+' → '+r.name).join('\n')+(changes.length>20?'\n…':'')))return;
+  let count=0;
+  await new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);
+    tx.oncomplete=resolve;
+    tx.onabort=()=>reject(tx.error);
+    for(const [e,r] of changes){
+      const read=store.get(e.id);
+      read.onsuccess=()=>{
+        const current=read.result;
+        if(current&&match(current)===r&&current.job===e.job&&current.builder===e.builder){
+          store.put({...current,projectManager:r.name,updated:new Date().toISOString()});
+          count++;
+        }
+      };
+    }
+  });
+  await refresh();
+  alert('Updated '+count+' Framing records.');
+}
+openDb().then(async x=>{db=x;await recoverLocalCopy();await refresh();window.addEventListener('hashchange',async()=>{if(location.hash.startsWith('#framing=')){await refresh();await reviewFramingPMs()}});await reviewFramingPMs()}).catch(()=>alert('Browser storage is unavailable. Enable site storage to save back charges.'));
 </script></body></html>
