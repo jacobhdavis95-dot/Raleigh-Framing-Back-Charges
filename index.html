@@ -24,11 +24,15 @@ const framerAliases=new Map([
   ['arodriguez','A. Rodriguez Construction'],
   ['esr','ESR'],
   ['phoenix','Phoenix'],
-  ['jcortes','J Cortes Construction']
+  ['jcortes','J Cortes Construction'],
+  ['avina','Avina'],
+  ['avinaframing','Avina'],
+  ['cabreras','Cabreras'],
+  ['cabrerasframing','Cabreras']
 ]);
 function companyName(value){
   const name=String(value??'').trim();
-  const key=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const key=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   if(['ye','yeconstruction','yande','yandeconstruction'].includes(key))return 'YE Construction';
   const alias=key.replace(/(?:llc|inc)$/,'').replace(/construction$/,'');
   if(['phoenixinnovations','phoenixinnovation','innovation'].includes(alias))return framerAliases.get('phoenix');
